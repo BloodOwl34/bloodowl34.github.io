@@ -7,7 +7,6 @@ const fallbackRepositories = [
     html_url: "https://github.com/BloodOwl34/Github",
     language: null,
     stargazers_count: 0,
-    forks_count: 0,
     updated_at: "2018-07-23T17:13:30Z"
   }
 ];
@@ -41,18 +40,9 @@ function makeCard(repository) {
   const article = document.createElement("article");
   article.className = "repo-card";
 
-  const head = document.createElement("div");
-  head.className = "repo-card-head";
-  const icon = document.createElement("span");
-  icon.className = "repo-icon";
-  icon.setAttribute("aria-hidden", "true");
-  icon.textContent = "⌘";
-  const type = document.createElement("span");
-  type.className = "repo-type";
-  type.textContent = repository.fork ? "Форк" : (repository.archived ? "Архив" : "Репозиторий");
-  head.append(icon, type);
-
-  const title = document.createElement("h3");
+  const top = document.createElement("div");
+  top.className = "repo-card-top";
+  const title = document.createElement("h2");
   const link = document.createElement("a");
   link.href = repository.html_url;
   link.target = "_blank";
@@ -63,6 +53,10 @@ function makeCard(repository) {
   arrow.textContent = "↗";
   link.append(arrow);
   title.append(link);
+  const stars = document.createElement("span");
+  stars.className = "repo-stars";
+  stars.textContent = "✦ " + (repository.stargazers_count || 0);
+  top.append(title, stars);
 
   const description = document.createElement("p");
   description.className = "repo-description";
@@ -76,15 +70,12 @@ function makeCard(repository) {
   dot.className = "language-dot";
   dot.style.backgroundColor = languageColors[repository.language] || "#a178c9";
   language.append(dot, document.createTextNode(repository.language || "Разное"));
-  const stars = document.createElement("span");
-  stars.className = "repo-stars";
-  stars.textContent = "✦ " + (repository.stargazers_count || 0);
   const updated = document.createElement("span");
   updated.className = "repo-updated";
   updated.textContent = formatUpdated(repository.updated_at);
-  meta.append(language, stars, updated);
+  meta.append(language, updated);
 
-  article.append(head, title, description, meta);
+  article.append(top, description, meta);
   return article;
 }
 
@@ -99,9 +90,6 @@ function renderRepositories() {
   visible.forEach(function (repository) { grid.append(makeCard(repository)); });
   emptyState.hidden = visible.length > 0;
   grid.setAttribute("aria-busy", "false");
-  document.querySelector("#repo-count").textContent = String(repositories.length);
-  document.querySelector("#star-count").textContent = String(repositories.reduce(function (sum, repository) { return sum + (repository.stargazers_count || 0); }, 0));
-  document.querySelector("#repo-footnote").textContent = repositories.length + (repositories.length === 1 ? " публичный репозиторий" : " публичных репозитория") + " · данные с GitHub";
 }
 
 function setStatus(message, offline) {
@@ -110,18 +98,6 @@ function setStatus(message, offline) {
 }
 
 search.addEventListener("input", renderRepositories);
-document.addEventListener("keydown", function (event) {
-  if (event.key === "/" && document.activeElement !== search && !event.ctrlKey && !event.metaKey && !event.altKey) {
-    event.preventDefault();
-    search.focus();
-  }
-  if (event.key === "Escape" && document.activeElement === search) {
-    search.value = "";
-    renderRepositories();
-    search.blur();
-  }
-});
-document.querySelector("#year").textContent = String(new Date().getFullYear());
 renderRepositories();
 
 const syncController = new AbortController();
@@ -142,7 +118,7 @@ fetch("https://api.github.com/users/" + account + "/repos?per_page=100&sort=upda
     renderRepositories();
   })
   .catch(function () {
-    setStatus("Показаны сохранённые репозитории", true);
+    setStatus("Показан сохранённый список", true);
     renderRepositories();
   })
   .finally(function () {
