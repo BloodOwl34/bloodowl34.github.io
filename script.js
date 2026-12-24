@@ -15,6 +15,7 @@ const fallbackRepositories = [
 const grid = document.querySelector("#repo-grid");
 const search = document.querySelector("#repo-search");
 const status = document.querySelector("#repo-status");
+const statusLabel = document.querySelector("#repo-status-label");
 const emptyState = document.querySelector("#empty-state");
 const languageColors = {
   JavaScript: "#d8c85b",
@@ -105,7 +106,7 @@ function renderRepositories() {
 
 function setStatus(message, offline) {
   status.classList.toggle("is-offline", Boolean(offline));
-  status.lastChild.textContent = " " + message;
+  statusLabel.textContent = message;
 }
 
 search.addEventListener("input", renderRepositories);
@@ -123,8 +124,11 @@ document.addEventListener("keydown", function (event) {
 document.querySelector("#year").textContent = String(new Date().getFullYear());
 renderRepositories();
 
+const syncController = new AbortController();
+const syncTimeout = setTimeout(function () { syncController.abort(); }, 8000);
 fetch("https://api.github.com/users/" + account + "/repos?per_page=100&sort=updated", {
-  headers: { Accept: "application/vnd.github+json" }
+  headers: { Accept: "application/vnd.github+json" },
+  signal: syncController.signal
 })
   .then(function (response) {
     if (!response.ok) throw new Error("GitHub API response " + response.status);
@@ -140,4 +144,7 @@ fetch("https://api.github.com/users/" + account + "/repos?per_page=100&sort=upda
   .catch(function () {
     setStatus("Показаны сохранённые репозитории", true);
     renderRepositories();
+  })
+  .finally(function () {
+    clearTimeout(syncTimeout);
   });
