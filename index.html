@@ -3,26 +3,109 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101524">
-  <title>Тестовый сайт · BloodOwl34</title>
+  <meta name="theme-color" content="#08070b">
+  <meta name="description" content="Портфолио BloodOwl34: открытые репозитории и проекты на GitHub.">
+  <meta property="og:title" content="BloodOwl34 — проекты на GitHub">
+  <meta property="og:description" content="Открытые репозитории, идеи и проекты в одном месте.">
+  <title>BloodOwl34 — проекты на GitHub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23110d18'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='26' font-weight='700' fill='%23c39aff'%3EBO%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="page">
-    <section class="card" aria-labelledby="page-title">
-      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> GitHub Pages · тестовая страница</p>
-      <h1 id="page-title">Привет, мир!</h1>
-      <p class="intro">Если ты видишь эту страницу, сайт опубликован. Нажми кнопку ниже, чтобы проверить JavaScript.</p>
-      <button class="test-button" id="test-button" type="button">Проверить JavaScript</button>
-      <p class="result" id="result" role="status" aria-live="polite">Ожидаю нажатия кнопки…</p>
-      <div class="file-check" aria-label="Файлы сайта">
-        <span>index.html</span>
-        <span>style.css</span>
-        <span>script.js</span>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="topbar wrap">
+    <a class="brand" href="#top" aria-label="BloodOwl34 — наверх">
+      <span class="brand-mark">BO</span>
+      <span class="brand-name">BloodOwl<span>34</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#projects">Проекты</a>
+      <a class="nav-github" href="https://github.com/BloodOwl34" target="_blank" rel="noreferrer">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> ПОРТФОЛИО · GITHUB</p>
+        <h1 id="hero-title">Проекты,<br>собранные <span>в одном месте.</span></h1>
+        <p class="hero-description">Я — <strong>BloodOwl34</strong>. Здесь собраны мои открытые репозитории и проекты. Посмотрите, над чем я работаю, и загляните в исходный код.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Смотреть проекты <span aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="https://github.com/BloodOwl34" target="_blank" rel="noreferrer">Мой GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-note"><span class="note-line" aria-hidden="true"></span> Открытые репозитории обновляются автоматически</div>
+      </div>
+
+      <div class="hero-art" aria-label="Профиль BloodOwl34 на GitHub">
+        <div class="art-ring ring-one" aria-hidden="true"></div>
+        <div class="art-ring ring-two" aria-hidden="true"></div>
+        <div class="art-glow" aria-hidden="true"></div>
+        <article class="profile-card">
+          <div class="profile-card-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>github.com</span><span class="card-menu" aria-hidden="true">···</span></div>
+          <div class="profile-main">
+            <div class="avatar-shell"><img src="https://avatars.githubusercontent.com/u/34395871?v=4" alt="Аватар профиля BloodOwl34" width="72" height="72"></div>
+            <div><p class="profile-handle">BloodOwl34</p><p class="profile-caption">Разработчик · GitHub</p></div>
+          </div>
+          <div class="profile-divider"></div>
+          <div class="profile-stats">
+            <div><span class="stat-icon" aria-hidden="true">⌘</span><strong id="repo-count">1</strong><small>репозиторий</small></div>
+            <div><span class="stat-icon star-icon" aria-hidden="true">✦</span><strong id="star-count">0</strong><small>звёзд</small></div>
+          </div>
+          <a class="profile-link" href="https://github.com/BloodOwl34" target="_blank" rel="noreferrer">Открыть профиль <span aria-hidden="true">↗</span></a>
+        </article>
+        <div class="floating-tag tag-top"><span class="tag-orb"></span> BUILDING IN PUBLIC</div>
+        <div class="floating-tag tag-bottom"><span aria-hidden="true">✳</span> идеи → код → проекты</div>
       </div>
     </section>
-    <footer>Тест публикации · BloodOwl34</footer>
+
+    <section class="projects-section wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow section-eyebrow">ЧТО Я СОЗДАЮ</p>
+          <h2 id="projects-title">Избранное <span>из GitHub</span></h2>
+          <p class="section-description">Репозитории, эксперименты и идеи — всё в открытом доступе.</p>
+        </div>
+        <a class="all-projects-link" href="https://github.com/BloodOwl34?tab=repositories" target="_blank" rel="noreferrer">Все репозитории <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="projects-toolbar">
+        <label class="search-box">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <input id="repo-search" type="search" placeholder="Найти проект…" autocomplete="off" aria-label="Найти репозиторий">
+          <kbd>/</kbd>
+        </label>
+        <p class="repo-status" id="repo-status" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span> Синхронизация с GitHub…</p>
+      </div>
+
+      <div class="repo-grid" id="repo-grid" aria-live="polite" aria-busy="true">
+        <article class="repo-card repo-card-fallback">
+          <div class="repo-card-head"><span class="repo-icon" aria-hidden="true">⌘</span><span class="repo-type">Репозиторий</span></div>
+          <h3><a href="https://github.com/BloodOwl34/Github" target="_blank" rel="noreferrer">Github <span aria-hidden="true">↗</span></a></h3>
+          <p class="repo-description">Описание для этого репозитория пока не добавлено.</p>
+          <div class="repo-meta"><span class="repo-language"><i class="language-dot"></i> Разное</span><span class="repo-stars">✦ 0</span><span class="repo-updated">GitHub</span></div>
+        </article>
+      </div>
+      <div class="empty-state" id="empty-state" hidden><span class="empty-symbol" aria-hidden="true">⌕</span><strong>Ничего не нашлось</strong><span>Попробуйте изменить запрос.</span></div>
+      <div class="section-foot"><span class="foot-line" aria-hidden="true"></span><span id="repo-footnote">Публичные репозитории · данные с GitHub</span><span class="foot-line" aria-hidden="true"></span></div>
+    </section>
+
+    <section class="about-strip wrap" aria-label="О проекте">
+      <div class="about-icon" aria-hidden="true">✳</div>
+      <div><p class="about-label">ОБ ЭТОМ САЙТЕ</p><p class="about-copy">Личная страница-портфолио, чтобы проще знакомиться с проектами и находить их код.</p></div>
+      <a href="https://github.com/BloodOwl34/bloodowl34.github.io" target="_blank" rel="noreferrer">Исходный код сайта <span aria-hidden="true">↗</span></a>
+    </section>
   </main>
+
+  <footer class="footer wrap">
+    <a class="footer-brand" href="#top">BloodOwl<span>34</span></a>
+    <span>Сделано с вниманием к деталям <span class="footer-heart" aria-label="любовью">♥</span></span>
+    <span>© <span id="year">2026</span> BloodOwl34</span>
+  </footer>
 </body>
 </html>
